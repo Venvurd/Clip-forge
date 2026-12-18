@@ -24,8 +24,6 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      # v4 no longer requests Google's removed legacy `tools` SDK package.
-      # It bootstraps cmdline-tools and installs platform-tools.
       - name: Set up Android SDK
         uses: android-actions/setup-android@v4.0.4
         with:
@@ -34,14 +32,13 @@ jobs:
       - name: Install required Android SDK components
         shell: bash
         run: |
-          # sdkmanager may close stdin as soon as all licenses are accepted.
-          # That can SIGPIPE the `yes` producer; let the pipeline status reflect
-          # sdkmanager (the final command), while still failing if sdkmanager fails.
+          # sdkmanager can close stdin after accepting all licenses. Temporarily
+          # disable pipefail so the expected SIGPIPE from `yes` is not fatal.
           set +o pipefail
           yes | sdkmanager --licenses
           set -o pipefail
           sdkmanager \
-            "platforms;android-37" \
+            "platforms;android-36" \
             "build-tools;36.0.0"
 
       - name: Set up Gradle 9.6
