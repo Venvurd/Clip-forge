@@ -32,12 +32,14 @@ jobs:
       - name: Install required Android SDK components
         shell: bash
         run: |
-          # Android 17 (API 37) is currently distributed through the preview channel.
-          # sdkmanager may close stdin after accepting all licenses; ignore yes's SIGPIPE.
+          # sdkmanager may close stdin after accepting all licenses.
+          # Ignore the expected SIGPIPE from yes, but still fail on SDK install errors.
           set +o pipefail
           yes | sdkmanager --licenses
           set -o pipefail
-          sdkmanager --channel=1 "platforms;android-37"
+          sdkmanager \\
+            "platforms;android-36" \\
+            "build-tools;36.0.0"
 
       - name: Set up Gradle 9.6
         uses: gradle/actions/setup-gradle@v4
