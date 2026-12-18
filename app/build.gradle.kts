@@ -6,6 +6,7 @@ plugins {
 android {
     namespace = "com.clipforge.editor"
     compileSdk = 37
+    compileSdkPreview = "37.2"
 
     defaultConfig {
         applicationId = "com.clipforge.editor"
