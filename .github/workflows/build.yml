@@ -34,8 +34,12 @@ jobs:
       - name: Install required Android SDK components
         shell: bash
         run: |
-          set -o pipefail
+          # sdkmanager may close stdin as soon as all licenses are accepted.
+          # That can SIGPIPE the `yes` producer; let the pipeline status reflect
+          # sdkmanager (the final command), while still failing if sdkmanager fails.
+          set +o pipefail
           yes | sdkmanager --licenses
+          set -o pipefail
           sdkmanager \
             "platforms;android-37" \
             "build-tools;36.0.0"
