@@ -1,2 +1,0 @@
-# Clip-forge
-Editing app
